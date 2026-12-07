@@ -156,3 +156,42 @@ Düzenlenen defterler, çalıştırılmış öğrenci kodlarından oluşturulmu�
 - Yeni test sonuçları ve hedef değerler: ___.
 
 Veri ve ağırlıklar özel Drive'da tutulur. Kamuya açık depoya gizli anahtar, veri seti, gerçek plaka fotoğrafı veya özel çıktı yüklenmez. Önceki literatür kaynakları bu güncellemede yeniden araştırılmamıştır.
+## Adım 6/7 – Ölçüm ve Doğrulama
+
+### Ölçüm planı
+
+YOLOv8 modeli 291 test görüntüsü ve 303 etiketlenmiş plaka üzerinde değerlendirilmiştir. TrOCR modeli ise rastgele seçilen ve referans metinleri elle doğrulanan 20 plaka üzerinde test edilmiştir.
+
+### Test sonuçları
+
+| Başarı ölçütü | Ölçülen sonuç |
+|---|---:|
+| Toplam veri seti | 1940 görüntü |
+| Eğitim görüntüsü | 1358 |
+| Doğrulama görüntüsü | 291 |
+| Test görüntüsü | 291 |
+| Tamamlanan epoch | 16 |
+| Precision | %98,3261 |
+| Recall | %97,3597 |
+| F1 skoru | %97,8405 |
+| mAP@0.5 | %98,8048 |
+| mAP@0.5:0.95 | %84,5773 |
+| TrOCR test örneği | 20 |
+| Doğru okunan plaka | 20 |
+| Yanlış okunan plaka | 0 |
+| TrOCR tam eşleşme oranı | %100 |
+| Karakter hata oranı (CER) | %0 |
+| CER standart sapması | 0,00 |
+
+### Bulgular ve değerlendirme
+
+YOLOv8n modeli plaka tespitinde %98,8048 mAP@0.5 başarısına ulaşmıştır. Eğitim, Google Colab bağlantı problemi nedeniyle planlanan 30 epoch yerine 16 epoch sonunda kesilmiştir. TrOCR modeli, gerçek etiketlerden kırpılmış 20 plakanın tamamını doğru okuyarak %0 karakter hata oranı elde etmiştir. Sonuçlar geliştirilen yöntemin test edilen örneklerde başarılı olduğunu göstermektedir. OCR örnek sayısının sınırlı olması ve uçtan uca sistem doğruluğunun ayrıca ölçülmemesi çalışmanın sınırlılıklarıdır.
+
+### Hedef karşılaştırması
+
+Önceden sayısal hedef değerleri belirlenmediğinden hedefe uzaklık hesaplanmamıştır. Ölçülen gerçek sonuçlar yukarıdaki tabloda sunulmuştur.
+
+### Ölçüm dosyaları
+
+- [YOLOv8 test sonuçları](Adim6_Tespit_Sonuclari.csv)
+- [TrOCR test sonuçları](Adim6_OCR_Test_Sonuclari.csv)
