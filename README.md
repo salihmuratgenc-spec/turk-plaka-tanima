@@ -156,4 +156,3 @@ Düzenlenen defterler, çalıştırılmış öğrenci kodlarından oluşturulmu�
 - Yeni test sonuçları ve hedef değerler: ___.
 
 Veri ve ağırlıklar özel Drive'da tutulur. Kamuya açık depoya gizli anahtar, veri seti, gerçek plaka fotoğrafı veya özel çıktı yüklenmez. Önceki literatür kaynakları bu güncellemede yeniden araştırılmamıştır.
-eşleşmesi ve CER ölçütlerini, test koşullarıyla birlikte karşılaştır.
