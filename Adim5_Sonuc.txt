@@ -1,0 +1,7 @@
+ADIM 5 - UCTAN UCA DENEME
+Girdi: val_000002.jpg (dogrulama)
+Tespit sayisi: 1
+Bos olmayan OCR cikti sayisi: 1
+Plaka 1: tespit guveni = 48.26%, OCR karakter sayisi = 8
+Tam eslesme ve CER: referans ile ayrica kontrol edilmelidir.
+ISLEM TAMAMLANDI!
