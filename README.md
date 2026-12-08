@@ -115,6 +115,11 @@ Araç fotoğrafı → YOLOv8n tespit → plaka kırpma
 | 5 | RGB görüntü | TrOCR ile metin üret | Ham metin |
 | 6 | Ham metin | Büyük harf ve alfasayısal normalizasyon | Plaka metni |
 | 7 | Metin ve görüntü | Sonucu göster ve Drive'a kaydet | Metin ve sonuç dosyası |
+### Güncel sistem blok şeması
+
+![YOLOv8 ve TrOCR sistem blok şeması](blok_sema_guncel.png)
+
+[Düzenlenebilir blok şema](blok_sema_guncel.drawio)
 
 ## Adım 4/7 – Kurulum ve ilk çıktı
 
