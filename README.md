@@ -34,7 +34,7 @@ Görüntü → YOLOv8 tespit → Plaka kırpma → TrOCR okuma → Plaka metni
 
 - Kaynak: [Kaggle – Turkish License Plate Dataset](https://www.kaggle.com/datasets/smaildurcan/turkish-license-plate-dataset); kullanım izni: ___ (doğrulanmadı).
 - 1.955 görüntü indirildi; 9 birebir tekrar ve 6 geçersiz görüntü/etiket dışlandı; 1.940 görüntü kabul edildi.
-- Etiket biçimi: YOLO `.txt`, sınıf 0, normalize kutu merkezi ve genişlik/yükseklik. Gerçek plaka metni etiketleri: ___.
+- Etiket biçimi: YOLO `.txt`, sınıf 0, normalize kutu merkezi ve genişlik/yükseklik. Toplu gerçek plaka metni etiketi bulunması doğrulanmamıştır; OCR testi için 20 plakanın referans metni elle hazırlanmıştır ve özel Drive’da tutulur.
 
 ## Planlanan teslim klasör yapısı
 
@@ -52,11 +52,11 @@ turk-plaka-tanima/
 - `notebooks/`: Model eğitimi, deneyler ve veri incelemesi için kullanılacak çalışma defterlerini içerir.
 - `results/`: Test çıktılarının, başarı ölçümlerinin ve grafiklerin saklanacağı klasördür.
 
-## Literatür araştırması için başlangıç kontrol listesi
+## Literatür araştırması kontrol listesi
 
-- [ ] YOLOv8 ile plaka tespiti yapan çalışmaları incele; kullanılan veri setlerini, etiketleri ve mAP@0.5 sonuçlarını not et.
-- [ ] TrOCR ile plaka veya karakter tanıma yapan çalışmaları incele; ön işleme, eğitim yöntemleri, tam eşleşme ve CER ölçütlerini not et.
-- [ ] İncelenen çalışmaların yöntemlerini, veri kaynaklarını ve sınırlılıklarını karşılaştır; projeye uygun yaklaşımı gerekçesiyle belirle ve doğrulanabilir kaynakları kaydet.
+- [x] YOLOv8 ile plaka tespiti yapan çalışmaları incele; kullanılan veri setlerini, etiketleri ve mAP@0.5 sonuçlarını not et.
+- [x] TrOCR ile plaka veya karakter tanıma yapan çalışmaları incele; ön işleme, eğitim yöntemleri, tam eşleşme ve CER ölçütlerini not et.
+- [x] İncelenen çalışmaların yöntemlerini, veri kaynaklarını ve sınırlılıklarını karşılaştır; projeye uygun yaklaşımı gerekçesiyle belirle ve doğrulanabilir kaynakları kaydet.
 
 ## Literatür taraması (Adım 2/7)
 
@@ -130,8 +130,8 @@ Araç fotoğrafı → YOLOv8n tespit → plaka kırpma
 | Araç görüntüsü ve YOLO kutu etiketleri | Kaggle, yukarıdaki bağlantı; izin ___ | Elde; 1.940 geçerli çift | Ultralytics 8.4.14 |
 | Eğitim / doğrulama / test | Hazırlanan Kaggle verisi; izin ___ | Elde; 1.358 / 291 / 291 | Python 3.13.18 |
 | Kırpılmış plaka görüntüsü | Model çıktısı; izin ___ | Elde; ilk başarılı okuma örneği 1 | OpenCV 4.14.0 |
-| Referans plaka metinleri | Görselden kontrol; toplu kaynak ___ | Tek örnek kontrol edildi; test listesi hazırlanmadı | Transformers ___ |
-| YOLOv8n ağırlığı | Kendi CPU deneme eğitimimiz | Elde; best.pt / last.pt | PyTorch 2.14.1+cpu |
+| Referans plaka metinleri | Görselden kontrol; toplu kaynak ___ | Elde; ilk prototipte 1 örnek, ayrı OCR testinde 20 elle hazırlanmış referans | Transformers ___ |
+| YOLOv8n ağırlığı | Kendi deneme ve asıl eğitimimiz | Elde; 3 epoch CPU denemesi ve 16 epoch asıl eğitim ağırlıkları | PyTorch 2.14.1+cpu (ilk CPU denemesi) |
 | TrOCR ağırlığı | microsoft/trocr-base-printed; model kullanım şartı ___ | İndirildi ve çalıştırıldı | Transformers ve sentencepiece; kesin sürümler ___ |
 
 Veri hazırlığı: seed 42 ile %70/%15/%15 ayrım yapıldı. SHA256 ile birebir tekrarlar kaldırıldı; aynı araç grupları henüz denetlenmedi. 386 görüntünün EXIF yönü düzeltildi (269/55/62); kalan EXIF yön etiketi 0. Kutular örnekler üzerinde kontrol edildi, tüm etiketler tek tek doğrulanmadı. Bazı JPEG dosyaları eğitimde Ultralytics tarafından otomatik onarıldı; ayrıca kontrol edilecek.
@@ -154,13 +154,15 @@ Düzenlenen defterler, çalıştırılmış öğrenci kodlarından oluşturulmu�
 - Ayrıntılı kayıt: [Ilk_Cikti.md](Ilk_Cikti.md). Gerçek plaka metni ve görüntüsü izin doğrulanmadığı için bu herkese açık depoya eklenmemiştir.
 - Eski orijinal Colab defterindeki 30 epoch deneyinde ayrı 391 doğrulama görüntüsü üzerinde mAP@0.5 %99,2; mAP@0.5:0.95 %87,8; precision %99,3; recall %97,8 kayıtlıdır. Eski ağırlık bu hesapta bulunamamıştır. Yeni deneme ile doğrudan karşılaştırılamaz.
 
-### Adım 5 ve 6 için kalan işler
+### Adım 5 ve 6 – Gerçekleşen çalışmalar
 
-- Yeni asıl eğitim (planlanan 30 epoch), GPU erişimi veya başka uygun ortam.
-- Bağımsız testte mAP@0.5; gerçek metin referanslarıyla tam eşleşme ve CER. Test görüntülerini yöntem seçmek için kullanmamak; aynı araçların kümeler arasında bulunma riskini incelemek.
-- Yeni test sonuçları ve hedef değerler: ___.
+- İlk uçtan uca prototip 3 epoch deneme modeliyle çalıştırıldı (Adım 5).
+- Asıl YOLOv8n eğitimi 30 epoch olarak planlandı; Colab bağlantısı kesildiğinden 16 epoch tamamlandı. Kaydedilen en iyi model (`best.pt`) kullanıldı.
+- Ayrılmış 291 test görüntüsünde plaka tespiti ölçüldü; TrOCR ayrıca gerçek kutulardan kırpılan 20 plakada değerlendirildi (Adım 6).
+- Önceden sayısal hedef belirlenmediğinden hedefe uzaklık hesaplanmadı. Aynı araçların farklı kümelerde bulunması, daha geniş OCR testi ve uçtan uca genel doğruluk ölçümü açık konulardır.
 
 Veri ve ağırlıklar özel Drive'da tutulur. Kamuya açık depoya gizli anahtar, veri seti, gerçek plaka fotoğrafı veya özel çıktı yüklenmez. Önceki literatür kaynakları bu güncellemede yeniden araştırılmamıştır.
+
 ## Adım 5/7 – İlk Çalışan Sürüm
 
 YOLOv8n ve TrOCR modelleri birleştirilerek araç fotoğrafından plaka metni üreten uçtan uca yazılım prototipi geliştirilmiştir. Sistem; görüntünün alınması, plaka tespiti, kırpma, görüntü iyileştirme, karakter okuma ve sonuç kaydetme işlemlerini tek çalıştırmada gerçekleştirmektedir.
@@ -185,11 +187,12 @@ YOLOv8n ve TrOCR modelleri birleştirilerek araç fotoğrafından plaka metni ü
 - [İlk çalışan sistem kodu](Plaka_Adim5_Ilk_Surum%20%281%29.py)
 - [İlk çalışma sonucu](Adim5_Sonuc.txt)
 - [Çalışma ekran görüntüsü](Adim5_Ekran_Goruntusu.png)
+
 ## Adım 6/7 – Ölçüm ve Doğrulama
 
 ### Ölçüm planı
 
-YOLOv8 modeli 291 test görüntüsü ve 303 etiketlenmiş plaka üzerinde değerlendirilmiştir. TrOCR modeli ise rastgele seçilen ve referans metinleri elle doğrulanan 20 plaka üzerinde test edilmiştir.
+YOLOv8n modeli ayrılmış 291 test görüntüsü ve 303 etiketlenmiş plaka üzerinde, CPU ortamında `imgsz=640`, `batch=4` ile değerlendirilmiştir. TrOCR modeli ise test kümesindeki kutulardan seed 42 ile rastgele seçilmiş ve referans metinleri elle hazırlanmış 20 gerçek plaka kırpımı üzerinde değerlendirilmiştir. OCR değerlendirmesinde tespit modelinin tahmin kutuları değil gerçek etiket kutuları kullanılmıştır. Ölçümler tekrarlı eğitim deneyleri değil, ayrılmış test verisi üzerinde yapılan değerlendirmelerdir.
 
 ### Test sonuçları
 
@@ -249,3 +252,22 @@ Ham tahmin kayıtları düşük güvenli adayları da içermektedir. Ortalama te
 [TrOCR örnek bazlı ölçüm verileri](Adim6_OCR_Test_Sonuclari.csv)
 
 [Ölçüm ve doğrulama kodu](Plaka_Adim6_Olcum.ipynb)
+
+
+### Asıl model ve ölçümlerin yeniden çalıştırılması
+
+Asıl eğitimde kullanılan ve test edilen model, ilk prototipin CPU deneme modelinden farklıdır. Öğrencinin özel Google Drive alanındaki dosyalar:
+
+- Hazırlanmış veri arşivi: `MyDrive/Turk_Plaka_Tanima/hazir_yolo_veri.zip`
+- Asıl model: `MyDrive/Turk_Plaka_Tanima/asil_egitim_30epoch/weights/best.pt`
+- Son eğitim kontrol noktası: `MyDrive/Turk_Plaka_Tanima/asil_egitim_30epoch/weights/last.pt`
+- OCR referansları: `MyDrive/Turk_Plaka_Tanima/Adim6_Ozel_Referans.csv`
+
+`asil_egitim_30epoch` klasör adı planlanan eğitimi ifade eder; tamamlanan eğitim 16 epoch'tur.
+
+1. [Ölçüm defterini](Plaka_Adim6_Olcum.ipynb) Google Colab'da açın.
+2. Kendi Drive hesabınızı bağlayın. Yukarıdaki veri arşivi, model ve özel OCR referans dosyalarının erişilebilir olduğunu kontrol edin. Başka bir hesap kullanıyorsanız bu dosyalara yetkili erişim gerekir ve dosya yollarını kendi ortamınıza göre düzenlemelisiniz.
+3. Defterdeki kurulum ve veri hazırlama hücrelerini çalıştırın. Asıl modelin `best.pt` ağırlığını kullanarak `split="test"`, `imgsz=640`, `batch=4`, `device="cpu"` ile tespit ölçümünü yapın.
+4. Aynı 20 referans kırpımıyla OCR değerlendirmesini gerçekleştirin; sonuçları örnek bazlı CSV ve genel ölçüm tablosuyla karşılaştırın.
+
+Bu talimatlar önceki gerçek deneylerin koşullarını belgelemektedir. Depodaki düzenlenmiş defterin yeni bir oturumda baştan sona yeniden çalışması henüz doğrulanmamıştır. Model, veri arşivi ve kişisel plaka referansları kamuya açık depoda yer almadığından bağımsız yeniden üretim için gerekli erişim ayrıca sağlanmalıdır. Veri kullanım izni doğrulanmadan gerçek plaka fotoğrafları veya metinleri paylaşılmamalıdır.
