@@ -224,3 +224,28 @@ YOLOv8n modeli plaka tespitinde %98,8048 mAP@0.5 başarısına ulaşmıştır. E
 
 - [YOLOv8 test sonuçları](Adim6_Tespit_Sonuclari.csv)
 - [TrOCR test sonuçları](Adim6_OCR_Test_Sonuclari.csv)
+
+
+### Ham ölçüm verileri ve istatistiksel değerlendirme
+
+YOLOv8n modelinin 291 test görüntüsü üzerinde ürettiği ham tahmin kayıtları CSV biçiminde birleştirilmiştir.
+
+| Ölçüt | Sonuç |
+|---|---:|
+| Test görüntüsü sayısı | 291 |
+| Ham tahmin kaydı | 1159 |
+| Eksik veri | 0 |
+| Ortalama tespit güveni | %23,9281 |
+| Tespit güveni standart sapması | 37,3221 yüzde puan |
+| En yüksek tespit güveni | %92,4730 |
+| En düşük tespit güveni | %0,1001 |
+| TrOCR örnek başına CER ortalaması | %0 |
+| TrOCR CER standart sapması | 0,00 |
+
+Ham tahmin kayıtları düşük güvenli adayları da içermektedir. Ortalama tespit güveni, modelin doğruluk oranı değildir. Ham tahmin dosyası tek başına mAP değerinin yeniden hesaplanması için yeterli değildir; gerçek kutu etiketleri de gereklidir. Standart sapmalar anakütle standart sapması yöntemiyle hesaplanmıştır.
+
+[YOLOv8 ham tespit verileri](Adim6_Ham_Tespit_Verileri.csv)
+
+[TrOCR örnek bazlı ölçüm verileri](Adim6_OCR_Test_Sonuclari.csv)
+
+[Ölçüm ve doğrulama kodu](Plaka_Adim6_Olcum.ipynb)
