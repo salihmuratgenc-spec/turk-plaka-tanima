@@ -161,6 +161,30 @@ Düzenlenen defterler, çalıştırılmış öğrenci kodlarından oluşturulmu�
 - Yeni test sonuçları ve hedef değerler: ___.
 
 Veri ve ağırlıklar özel Drive'da tutulur. Kamuya açık depoya gizli anahtar, veri seti, gerçek plaka fotoğrafı veya özel çıktı yüklenmez. Önceki literatür kaynakları bu güncellemede yeniden araştırılmamıştır.
+## Adım 5/7 – İlk Çalışan Sürüm
+
+YOLOv8n ve TrOCR modelleri birleştirilerek araç fotoğrafından plaka metni üreten uçtan uca yazılım prototipi geliştirilmiştir. Sistem; görüntünün alınması, plaka tespiti, kırpma, görüntü iyileştirme, karakter okuma ve sonuç kaydetme işlemlerini tek çalıştırmada gerçekleştirmektedir.
+
+### İlk çalışma sonuçları
+
+| Ölçüt | Sonuç |
+|---|---:|
+| Girdi görüntüsü | val_000002.jpg |
+| Tespit edilen plaka sayısı | 1 |
+| Boş olmayan OCR çıktı sayısı | 1 |
+| Plaka tespit güveni | %48,26 |
+| Okunan karakter sayısı | 8 |
+| Çalışma durumu | Başarılı |
+
+### Bilinen sınırlılıklar
+
+İlk prototip 3 epoch eğitilmiş YOLOv8n deneme modeliyle çalıştırılmıştır. Sonuçlar tek bir doğrulama görüntüsüne aittir ve sistemin genel doğruluk oranını temsil etmez. Çıktı dosyası otomatik tam eşleşme ve CER hesaplaması içermemektedir. Önceden sayısal hedef belirlenmediği için hedefe uzaklık hesaplanmamıştır. Bağımsız test sonuçları Adım 6 bölümünde sunulmuştur.
+
+### İlgili dosyalar
+
+- [İlk çalışan sistem kodu](Plaka_Adim5_Ilk_Surum%20%281%29.py)
+- [İlk çalışma sonucu](Adim5_Sonuc.txt)
+- [Çalışma ekran görüntüsü](Adim5_Ekran_Goruntusu.png)
 ## Adım 6/7 – Ölçüm ve Doğrulama
 
 ### Ölçüm planı
